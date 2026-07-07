@@ -19,13 +19,12 @@ import utilities.ScreenshotUtils;
 public class Hooks extends BaseTest {
 
     // Logger instance for Hooks class
-    private static final Logger logger =
-            LoggerUtils.getLogger(Hooks.class);
+    private static final Logger logger = LoggerUtils.getLogger(Hooks.class);
 
     /**
      * Executes before every scenario.
      * Initializes browser and creates Extent Report test entry.
-     * @throws InterruptedException 
+     * @throws InterruptedException
      */
     @Before
     public void setup(Scenario scenario) throws IOException, InterruptedException {
@@ -64,41 +63,42 @@ public class Hooks extends BaseTest {
             logger.error("Scenario Failed : {}", scenario.getName());
 
             // Capture screenshot and save to project
-            String screenshotPath = ScreenshotUtils.captureScreenshot(BaseTest.getDriver(),scenario.getName());
+            String screenshotPath = ScreenshotUtils.captureScreenshot(
+                    BaseTest.getDriver(), scenario.getName());
 
             logger.info("Screenshot captured successfully.");
 
             // Attach screenshot to Extent Report
             ExtentTestManager.getTest().fail("Scenario Failed : " + scenario.getName())
-            		.addScreenCaptureFromPath( "../screenshots/" + new File(screenshotPath).getName());
+                    .addScreenCaptureFromPath("../screenshots/" + new File(screenshotPath).getName());
 
             // Attach screenshot to Cucumber Report
             scenario.attach(ScreenshotUtils.captureScreenshotAsBytes(BaseTest.getDriver()),
-                    "image/png",scenario.getName());
+                    "image/png", scenario.getName());
 
             logger.info("Screenshot attached to Extent and Cucumber reports.");
 
         } else {
-        	 logger.info("Scenario Passed : {}", scenario.getName());
+            logger.info("Scenario Passed : {}", scenario.getName());
 
-        	    // Capture screenshot
-        	    String screenshotPath = ScreenshotUtils.captureScreenshot(
-        	            BaseTest.getDriver(), scenario.getName());
+            // Capture screenshot
+            String screenshotPath = ScreenshotUtils.captureScreenshot(
+                    BaseTest.getDriver(), scenario.getName());
 
-        	    logger.info("Screenshot captured successfully.");
+            logger.info("Screenshot captured successfully.");
 
-        	    // Attach to Extent Report
-        	    ExtentTestManager.getTest()
-        	            .pass("Scenario Passed : " + scenario.getName())
-        	            .addScreenCaptureFromPath(screenshotPath);
+            // Attach to Extent Report
+            ExtentTestManager.getTest()
+                    .pass("Scenario Passed : " + scenario.getName())
+                    .addScreenCaptureFromPath(screenshotPath);
 
-        	    // Attach to Cucumber Report
-        	    scenario.attach(
-        	            ScreenshotUtils.captureScreenshotAsBytes(BaseTest.getDriver()),
-        	            "image/png",
-        	            scenario.getName());
+            // Attach to Cucumber Report
+            scenario.attach(
+                    ScreenshotUtils.captureScreenshotAsBytes(BaseTest.getDriver()),
+                    "image/png",
+                    scenario.getName());
 
-        	    logger.info("Screenshot attached to Extent and Cucumber reports.");
+            logger.info("Screenshot attached to Extent and Cucumber reports.");
         }
 
         // Close browser
@@ -108,9 +108,9 @@ public class Hooks extends BaseTest {
         // Write execution results to Extent Report
         logger.info("Flushing Extent Report.");
         ExtentManager.getInstance().flush();
-        
+
         System.out.println("Extent Report Generated Successfully.");
-        
+
         // Clear ThreadLocal object
         ExtentTestManager.unload();
 
