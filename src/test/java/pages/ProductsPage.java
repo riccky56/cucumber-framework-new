@@ -16,11 +16,13 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import utilities.WaitUtils;
 
+// Class declaration that groups the related example logic in one place.
 public class ProductsPage extends BasePage {
 
     // Logger instance for Products Page
     private static final Logger logger = LogManager.getLogger(ProductsPage.class);
 
+    // Method definition that performs a specific part of the program workflow.
     public ProductsPage(WebDriver driver) {
         super(driver);
     }
@@ -71,6 +73,7 @@ public class ProductsPage extends BasePage {
 
         logger.info("Clicking Products menu.");
 
+        // Click the target element to continue the workflow.
         actions.click(productMenu);
 
         // Wait until Products page is completely loaded
@@ -95,11 +98,14 @@ public class ProductsPage extends BasePage {
 
         // Clear existing text before entering new product
         searchBox.click();
+        // Type the required value into the target input field.
         searchBox.sendKeys(Keys.CONTROL + "a");
+        // Type the required value into the target input field.
         searchBox.sendKeys(Keys.DELETE);
 
         actions.type(searchBox, productName);
 
+        // Click the target element to continue the workflow.
         actions.click(searchButton);
 
         // Wait until searched product becomes visible
@@ -108,6 +114,7 @@ public class ProductsPage extends BasePage {
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
+        // Store the web element so actions can be performed on it.
         WebElement product = wait.until(ExpectedConditions.visibilityOfElementLocated(productLocator));
 
         // Scroll product into view
@@ -156,6 +163,7 @@ public class ProductsPage extends BasePage {
     public void clickViewCart() {
 
         WaitUtils.waitForVisibility(driver, viewCart);
+        // Click the target element to continue the workflow.
         actions.click(viewCart);
     }
 
@@ -165,6 +173,7 @@ public class ProductsPage extends BasePage {
      */
     public String getProductName() {
 
+        // Return the final result back to the caller.
         return actions.getText(productName);
     }
 
@@ -174,6 +183,7 @@ public class ProductsPage extends BasePage {
     public void clickDeleteProduct() {
 
         logger.info("Deleting Product from Cart.");
+        // Click the target element to continue the workflow.
         actions.click(deleteProduct);
 
         // Wait until cart empty message is displayed
@@ -189,6 +199,7 @@ public class ProductsPage extends BasePage {
     public boolean isCartEmpty() {
 
         WaitUtils.waitForVisibility(driver, cartEmpty);
+        // Return the final result back to the caller.
         return cartEmpty.isDisplayed();
     }
 

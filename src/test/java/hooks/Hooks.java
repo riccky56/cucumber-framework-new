@@ -16,6 +16,7 @@ import reports.ExtentTestManager;
 import utilities.LoggerUtils;
 import utilities.ScreenshotUtils;
 
+// Class declaration that groups the related example logic in one place.
 public class Hooks extends BaseTest {
 
     // Logger instance for Hooks class
@@ -27,6 +28,7 @@ public class Hooks extends BaseTest {
      * @throws InterruptedException
      */
     @Before
+    // Method definition that performs a specific part of the program workflow.
     public void setup(Scenario scenario) throws IOException, InterruptedException {
 
         logger.info("=================================================");
@@ -53,6 +55,7 @@ public class Hooks extends BaseTest {
      * closes browser and flushes report.
      */
     @After
+    // Method definition that performs a specific part of the program workflow.
     public void tearDown(Scenario scenario) {
 
         logger.info("Executing TearDown for Scenario : {}", scenario.getName());
@@ -109,6 +112,7 @@ public class Hooks extends BaseTest {
         logger.info("Flushing Extent Report.");
         ExtentManager.getInstance().flush();
 
+        // Display information to the console for the user.
         System.out.println("Extent Report Generated Successfully.");
 
         // Clear ThreadLocal object

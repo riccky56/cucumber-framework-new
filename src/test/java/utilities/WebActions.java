@@ -27,6 +27,7 @@ public class WebActions {
      */
     public void click(WebElement element) {
         WaitUtils.waitForClickable(driver,element);
+        // Click the target element to continue the workflow.
         element.click();
     }
 
@@ -38,6 +39,7 @@ public class WebActions {
     public void type(WebElement element, String text) {
         WaitUtils.waitForVisibility(driver,element);
         element.clear();
+        // Type the required value into the target input field.
         element.sendKeys(text);
     }
 
@@ -48,6 +50,7 @@ public class WebActions {
      */
     public String getText(WebElement element) {
         WaitUtils.waitForVisibility(driver,element);
+        // Return the final result back to the caller.
         return element.getText();
     }
 
@@ -58,6 +61,7 @@ public class WebActions {
      */
     public boolean isDisplayed(WebElement element) {
         WaitUtils.waitForVisibility(driver,element);
+        // Return the final result back to the caller.
         return element.isDisplayed();
     }
 
@@ -69,6 +73,7 @@ public class WebActions {
      */
     public String getAttribute(WebElement element, String attributeName) {
         WaitUtils.waitForVisibility(driver,element);
+        // Return the final result back to the caller.
         return element.getAttribute(attributeName);
     }
 
@@ -77,6 +82,7 @@ public class WebActions {
      * @param checkbox Checkbox element
      */
     public void selectCheckbox(WebElement checkbox) {
+        // Check the condition before deciding whether this block should run.
         if (!checkbox.isSelected()) {
             click(checkbox);
         }
@@ -87,6 +93,7 @@ public class WebActions {
      * @param checkbox Checkbox element
      */
     public void unselectCheckbox(WebElement checkbox) {
+        // Check the condition before deciding whether this block should run.
         if (checkbox.isSelected()) {
             click(checkbox);
         }
@@ -106,6 +113,7 @@ public class WebActions {
      * @return Page title
      */
     public String getPageTitle() {
+        // Return the final result back to the caller.
         return driver.getTitle();
     }
 
@@ -114,6 +122,7 @@ public class WebActions {
      * @return Current URL
      */
     public String getCurrentUrl() {
+        // Return the final result back to the caller.
         return driver.getCurrentUrl();
     }
 

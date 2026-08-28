@@ -9,8 +9,10 @@ import pages.HomePage;
 import pages.LoginPage;
 import utilities.LoggerUtils;
 
+// Class declaration that groups the related example logic in one place.
 public class LoginSteps {
 
+    // Method definition that performs a specific part of the program workflow.
     private static final Logger logger =LoggerUtils.getLogger(LoginSteps.class);
     private LoginPage loginPage;
     private HomePage homePage;
@@ -19,6 +21,7 @@ public class LoginSteps {
      * Navigates to Login page.
      */
     @Given("User navigates to the Login page")
+    // Method definition that performs a specific part of the program workflow.
     public void clicklink() {
 
         logger.info("Navigating to Login Page.");
@@ -31,6 +34,7 @@ public class LoginSteps {
      * Enters login username.
      */
     @When("User enters username {string}")
+    // Method definition that performs a specific part of the program workflow.
     public void enterUsername(String email) {
 
         logger.info("Entering Login Username.");
@@ -42,6 +46,7 @@ public class LoginSteps {
      * Enters login password.
      */
     @When("User enters password {string}")
+    // Method definition that performs a specific part of the program workflow.
     public void enterPassword(String password) {
 
         logger.info("Entering Login Password.");
@@ -52,6 +57,7 @@ public class LoginSteps {
      * Clicks Login button.
      */
     @When("User clicks Login button")
+    // Method definition that performs a specific part of the program workflow.
     public void clickLogin() {
 
         logger.info("Performing Login.");
@@ -62,6 +68,7 @@ public class LoginSteps {
      * Verifies successful login.
      */
     @Then("User should be logged in successfully {string}")
+    // Method definition that performs a specific part of the program workflow.
     public void verifyLogin(String expectedUser) {
 
         logger.info("Verifying Logged In User.");
@@ -78,9 +85,11 @@ public class LoginSteps {
      * Verifies unsuccessful login.
      */
     @Then("User should not be logged in successfully")
+    // Method definition that performs a specific part of the program workflow.
     public void verifyNotLogin() {
 
         logger.info("Verifying Login Failure.");
+        // Store text data that will be processed by the program logic.
         String actualMessage = loginPage.getLoginFailureMessage();
         Assert.assertEquals("Login failure message is incorrect.", "Your email or password is incorrect!",
                 actualMessage);

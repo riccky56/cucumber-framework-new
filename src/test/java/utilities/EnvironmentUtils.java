@@ -26,18 +26,22 @@ public class EnvironmentUtils {
      */
     public static String getEnvironmentUrl() {
 
+        // Store text data that will be processed by the program logic.
         String environment =
                 ConfigReader.getProperty("environment");
 
         switch (environment.toLowerCase()) {
 
         case "qa":
+            // Return the final result back to the caller.
             return ConfigReader.getProperty("qaUrl");
 
         case "uat":
+            // Return the final result back to the caller.
             return ConfigReader.getProperty("uatUrl");
 
         case "prod":
+            // Return the final result back to the caller.
             return ConfigReader.getProperty("prodUrl");
 
         default:

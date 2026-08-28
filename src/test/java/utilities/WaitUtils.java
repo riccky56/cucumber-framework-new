@@ -24,12 +24,15 @@ public class WaitUtils {
      * @return Visible WebElement
      */
     public static WebElement waitForVisibility(WebDriver driver,WebElement element) {
+        // Return the final result back to the caller.
         return new WebDriverWait(driver, Duration.ofSeconds(TIMEOUT))
                 .until(ExpectedConditions.visibilityOf(element));
     }
     
+    // Method definition that performs a specific part of the program workflow.
     public static WebElement waitForVisibility(WebDriver driver, By locator) {
 
+        // Return the final result back to the caller.
         return new WebDriverWait(driver, Duration.ofSeconds(TIMEOUT))
                 .until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
@@ -40,6 +43,7 @@ public class WaitUtils {
      * @return Clickable WebElement
      */
     public static WebElement waitForClickable(WebDriver driver,WebElement element) {
+        // Return the final result back to the caller.
         return new WebDriverWait(driver, Duration.ofSeconds(TIMEOUT))
                 .until(ExpectedConditions.elementToBeClickable(element));
     }
@@ -52,6 +56,7 @@ public class WaitUtils {
      */
     public static boolean waitForTextPresent(WebDriver driver,By locator, String text) {
 
+        // Return the final result back to the caller.
         return new WebDriverWait( driver, Duration.ofSeconds(TIMEOUT))
                 .until(ExpectedConditions.textToBePresentInElementLocated(locator, text));
     }
@@ -63,6 +68,7 @@ public class WaitUtils {
      */
     public static boolean waitForUrlContains(WebDriver driver,String partialUrl) {
 
+        // Return the final result back to the caller.
         return new WebDriverWait(driver, Duration.ofSeconds(TIMEOUT))
                 .until(ExpectedConditions.urlContains(partialUrl));
     }
@@ -73,6 +79,7 @@ public class WaitUtils {
      * @return true if title contains text
      */
     public static boolean waitForTitleContains(WebDriver driver,String title) {
+        // Return the final result back to the caller.
         return new WebDriverWait(driver, Duration.ofSeconds(TIMEOUT))
                 .until(ExpectedConditions.titleContains(title));
     }
@@ -83,6 +90,7 @@ public class WaitUtils {
      * @return true if element becomes invisible
      */
     public static boolean waitForInvisibility(WebDriver driver,By locator) {
+        // Return the final result back to the caller.
         return new WebDriverWait(driver, Duration.ofSeconds(TIMEOUT))
                 .until(ExpectedConditions.invisibilityOfElementLocated(locator));
     }
@@ -92,6 +100,7 @@ public class WaitUtils {
      * @return Alert object
      */
     public static Alert waitForAlert(WebDriver driver) {
+        // Return the final result back to the caller.
         return new WebDriverWait(driver, Duration.ofSeconds(TIMEOUT))
                 .until(ExpectedConditions.alertIsPresent());
     }

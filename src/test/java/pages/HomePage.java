@@ -14,6 +14,7 @@ import utilities.WaitUtils;
  */
 public class HomePage extends BasePage{
 
+	// Method definition that performs a specific part of the program workflow.
 	private static final Logger logger = LoggerUtils.getLogger(HomePage.class);
 
     /**
@@ -40,6 +41,7 @@ public class HomePage extends BasePage{
      */
     public void clickSignupLogin() {
         logger.info( "Clicking Signup/Login link");
+        // Click the target element to continue the workflow.
         actions.click(signupLoginLink);
     }
 
@@ -49,6 +51,7 @@ public class HomePage extends BasePage{
      */
     public String getHomePageTitle() {
         logger.info( "Fetching Home Page title");
+        // Return the final result back to the caller.
         return actions.getPageTitle();
     }
 
@@ -58,6 +61,7 @@ public class HomePage extends BasePage{
      */
     public boolean isSignupLoginDisplayed() {
         logger.info("Verifying Signup/Login link visibility");
+        // Return the final result back to the caller.
         return actions.isDisplayed(signupLoginLink);
     }
     
@@ -70,6 +74,7 @@ public class HomePage extends BasePage{
     	 logger.info("Verifying logged in user");
     	 WaitUtils.waitForVisibility(driver, loggedInUser);
 
+    	    // Return the final result back to the caller.
     	    return loggedInUser.getText().replace("Logged in as", "").trim();
     	
     }

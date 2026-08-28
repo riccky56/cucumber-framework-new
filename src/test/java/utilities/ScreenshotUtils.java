@@ -26,10 +26,12 @@ public class ScreenshotUtils {
         // Create screenshots folder if it doesn't exist
         File screenshotDir = new File("screenshots");
 
+        // Check the condition before deciding whether this block should run.
         if (!screenshotDir.exists()) {
             screenshotDir.mkdirs();
         }
 
+        // Store text data that will be processed by the program logic.
         String fileName = testName.replaceAll("\\s+", "_")
                 + "_"
                 + System.currentTimeMillis()
@@ -46,6 +48,7 @@ public class ScreenshotUtils {
             throw new RuntimeException("Unable to capture screenshot.", e);
         }
 
+        // Return the final result back to the caller.
         return destinationFile.getAbsolutePath();
     }
     
@@ -59,6 +62,7 @@ public class ScreenshotUtils {
      */
     public static byte[] captureScreenshotAsBytes(WebDriver driver) {
 
+        // Return the final result back to the caller.
         return ((TakesScreenshot) driver)
                 .getScreenshotAs(OutputType.BYTES);
 

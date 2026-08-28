@@ -14,6 +14,7 @@ import pages.HomePage;
 import pages.SignupPage;
 import utilities.LoggerUtils;
 
+// Class declaration that groups the related example logic in one place.
 public class SignUpSteps {
 
     // Logger instance
@@ -26,6 +27,7 @@ public class SignUpSteps {
      * Navigates to the Signup page.
      */
     @Given("User navigates to the SignUp page")
+    // Method definition that performs a specific part of the program workflow.
     public void navigateToSignupPage() {
 
         logger.info("Navigating to Signup page.");
@@ -36,6 +38,7 @@ public class SignUpSteps {
     }
     
     @When("User enters signup email prefix {string}")
+    // Method definition that performs a specific part of the program workflow.
     public void user_enters_signup_email_prefix(String emailPrefix) {
 
         generatedEmail = signupPage.generateUniqueEmail(emailPrefix);
@@ -46,6 +49,7 @@ public class SignUpSteps {
     }
     
     @When("User enters signup name {string}")
+    // Method definition that performs a specific part of the program workflow.
     public void user_enters_signup_name(String name) {
 
         signupPage.enterSignUpName(name);
@@ -55,6 +59,7 @@ public class SignUpSteps {
      * Clicks Continue button after account creation.
      */
     @When("User clicks Continue button")
+    // Method definition that performs a specific part of the program workflow.
     public void clickContinueButton() {
         logger.info("Clicking Continue button.");
         signupPage.clickContinueButton();
@@ -64,6 +69,7 @@ public class SignUpSteps {
      * Deletes the registered account.
      */
     @When("User deletes the account")
+    // Method definition that performs a specific part of the program workflow.
     public void clickDeleteAccount() {
 
         logger.info("Deleting user account.");
@@ -74,6 +80,7 @@ public class SignUpSteps {
      * Verifies account deletion.
      */
     @Then("Account should be deleted successfully")
+    // Method definition that performs a specific part of the program workflow.
     public void verifyDeleteMessage() {
 
         logger.info("Verifying account deletion.");
@@ -82,6 +89,7 @@ public class SignUpSteps {
     }
     
     @When("User clicks Create Account button")
+    // Method definition that performs a specific part of the program workflow.
     public void clickCreateAccount() {
 
         logger.info("Clicking Create Account.");
@@ -89,6 +97,7 @@ public class SignUpSteps {
     }
     
     @When("User completes registration with following details")
+    // Method definition that performs a specific part of the program workflow.
     public void user_completes_registration_with_following_details(DataTable table) {
 
         Map<String, String> data = table.asMap(String.class, String.class);
@@ -100,6 +109,7 @@ public class SignUpSteps {
     }
     
     @Then("User account should be created successfully")
+    // Method definition that performs a specific part of the program workflow.
     public void verifyRegistration() {
 
         logger.info("Verifying Account Creation.");

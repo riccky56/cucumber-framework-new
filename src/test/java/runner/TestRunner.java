@@ -48,6 +48,7 @@ import io.cucumber.junit.CucumberOptions;
 
 )
 
+// Class declaration that groups the related example logic in one place.
 public class TestRunner {
 
 }

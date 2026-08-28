@@ -12,6 +12,7 @@ import utilities.LoggerUtils;
  * Contains actions related to user Login.
  */
 public class LoginPage extends BasePage {
+    // Method definition that performs a specific part of the program workflow.
     private static final Logger logger = LoggerUtils.getLogger(LoginPage.class);
 
     /**
@@ -71,6 +72,7 @@ public class LoginPage extends BasePage {
     public void clickLoginButton() {
 
         logger.info("Clicking Login button");
+        // Click the target element to continue the workflow.
         actions.click(loginButton);
     }
 
@@ -92,6 +94,7 @@ public class LoginPage extends BasePage {
      * Get the Login failure Message.
      */
     public String getLoginFailureMessage() {
+    	     // Return the final result back to the caller.
     	     return loginFailureMsg.getText().trim();
        }
 }

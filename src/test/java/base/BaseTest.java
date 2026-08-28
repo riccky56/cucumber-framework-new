@@ -20,6 +20,7 @@ import utilities.ConfigReader;
 import utilities.LoggerUtils;
 import utilities.WaitUtils;
 
+// Class declaration that groups the related example logic in one place.
 public class BaseTest {
 
     // Static WebDriver instance shared across the framework
@@ -39,8 +40,11 @@ public class BaseTest {
 
         // Read execution details from config.properties
         String execEnv = ConfigReader.getProperty("Execution_env");
+        // Store text data that will be processed by the program logic.
         String browser = ConfigReader.getProperty("browser");
+        // Store text data that will be processed by the program logic.
         String os = ConfigReader.getProperty("os");
+        // Store text data that will be processed by the program logic.
         String url = ConfigReader.getProperty("URL");
 
         logger.info("Execution Environment : {}", execEnv);
@@ -68,6 +72,7 @@ public class BaseTest {
 
             } else {
                 logger.error("Invalid Operating System: {}", os);
+                // Return the final result back to the caller.
                 return;
             }
 
@@ -91,6 +96,7 @@ public class BaseTest {
 
                 default:
                     logger.error("Invalid Browser Name : {}", browser);
+                    // Return the final result back to the caller.
                     return;
             }
 
@@ -131,6 +137,7 @@ public class BaseTest {
 
                 default:
                     logger.error("Invalid Browser Name : {}", browser);
+                    // Return the final result back to the caller.
                     return;
             }
         }
@@ -138,6 +145,7 @@ public class BaseTest {
         // Invalid execution environment
         else {
             logger.error("Invalid Execution Environment : {}", execEnv);
+            // Return the final result back to the caller.
             return;
         }
 
@@ -161,6 +169,7 @@ public class BaseTest {
      * Closes browser and releases WebDriver instance.
      */
     public void closeDriver() {
+        // Check the condition before deciding whether this block should run.
         if (driver != null) {
             logger.info("Closing Browser...");
             driver.quit();
@@ -175,6 +184,7 @@ public class BaseTest {
      * @return WebDriver
      */
     public static WebDriver getDriver() {
+        // Return the final result back to the caller.
         return driver;
     }
     

@@ -22,6 +22,7 @@ public class LoggerUtils {
      */
     public static Logger getLogger(Class<?> clazz) {
 
+        // Return the final result back to the caller.
         return LogManager.getLogger(clazz);
     }
 }

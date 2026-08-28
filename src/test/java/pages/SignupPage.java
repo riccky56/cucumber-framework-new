@@ -15,6 +15,7 @@ import utilities.WaitUtils;
  */
 public class SignupPage extends BasePage {
 
+    // Method definition that performs a specific part of the program workflow.
     private static final Logger logger = LoggerUtils.getLogger(SignupPage.class);
 
     /**
@@ -134,6 +135,7 @@ public class SignupPage extends BasePage {
     public void clickSignUpButton() {
 
         logger.info("Clicking signup button");
+        // Click the target element to continue the workflow.
         actions.click(ClicksignUpButton);
     }
     
@@ -144,6 +146,7 @@ public class SignupPage extends BasePage {
      */
     public boolean isAccountInformationDisplayed() {
         logger.info( "Verifying Account Information section");
+        // Return the final result back to the caller.
         return actions.isDisplayed(accountInformationHeader);
     }
 
@@ -152,6 +155,7 @@ public class SignupPage extends BasePage {
      */
     public void selectTitle() {
         logger.info( "Selecting title");
+        // Click the target element to continue the workflow.
         actions.click(mrRadioButton);
     }
 
@@ -318,6 +322,7 @@ public class SignupPage extends BasePage {
      */
     public void clickCreateAccount() {
         logger.info("Clicking Create Account button");
+        // Click the target element to continue the workflow.
         actions.click(createAccountButton);
 
     }
@@ -328,6 +333,7 @@ public class SignupPage extends BasePage {
      */
     public String getAccountMessage() {
     	logger.info("Getting Account Creation message.");
+    	// Return the final result back to the caller.
     	return accountCreatedMsg.getText().trim();
     	
     }
@@ -338,6 +344,7 @@ public class SignupPage extends BasePage {
      */
     public void clickContinueButton() {
     	logger.info("Clicking on Continue Button.");
+    	 // Click the target element to continue the workflow.
     	 actions.click(continuebutton);
     }
     
@@ -347,6 +354,7 @@ public class SignupPage extends BasePage {
      */
     public String getLoggedInUsername() {
         logger.info("Fetching logged-in username.");
+        // Return the final result back to the caller.
         return usernameis.getText().trim();
     }
     
@@ -356,6 +364,7 @@ public class SignupPage extends BasePage {
      */
     public void clickDeleteAccount() {
     	logger.info("Clicking on Delete Account Button.");
+    	 // Click the target element to continue the workflow.
     	 actions.click(deleteAccountLink);
     }
     
@@ -366,6 +375,7 @@ public class SignupPage extends BasePage {
     public String getDeleteMsg() {
     	logger.info("Getting Delete Account message.");
     	 WaitUtils.waitForVisibility(driver, DeleteAccountconfirmationmsg);
+    	// Return the final result back to the caller.
     	return DeleteAccountconfirmationmsg.getText().trim();
     }
     
@@ -375,12 +385,14 @@ public class SignupPage extends BasePage {
      */
     public String generateUniqueEmail(String emailPrefix) {
 
+        // Store text data that will be processed by the program logic.
         String email = emailPrefix
                 + System.currentTimeMillis()
                 + "@gmail.com";
 
         logger.info("Generated unique email : {}", email);
 
+        // Return the final result back to the caller.
         return email;
     }
 }

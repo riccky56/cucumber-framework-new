@@ -37,11 +37,15 @@ public class ConfigReader {
      * @return Property value
      */
     public static String getProperty(String key) {
+        // Store text data that will be processed by the program logic.
         String systemValue = System.getProperty(key);
+        // Check the condition before deciding whether this block should run.
         if (systemValue != null  && !systemValue.trim().isEmpty()) {
+            // Return the final result back to the caller.
             return systemValue;
         }
 
+        // Return the final result back to the caller.
         return properties.getProperty(key);
     }
 }
