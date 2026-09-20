@@ -16,6 +16,7 @@ import reports.ExtentTestManager;
 import utilities.LoggerUtils;
 import utilities.ScreenshotUtils;
 
+
 // Class declaration that groups the related example logic in one place.
 public class Hooks extends BaseTest {
 
